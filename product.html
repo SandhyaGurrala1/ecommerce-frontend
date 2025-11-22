@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product Details - MyStore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="small-header">
+    <h2 class="logo">MyStore</h2>
+    <a class="back-link" href="index.html">← Back to shop</a>
+  </header>
+
+  <main class="container details-container">
+    <div id="productArea" class="details-card">
+      <!-- filled by script -->
+      <img id="detailImage" src="" alt="product image">
+      <div class="detail-info">
+        <h2 id="detailTitle"></h2>
+        <p id="detailCategory" class="small-muted"></p>
+        <h3 id="detailPrice"></h3>
+        <p id="detailDesc"></p>
+        <div class="actions">
+          <input id="qtyInput" type="number" min="1" value="1" style="width:60px;padding:6px;">
+          <button id="addDetailBtn" class="btn">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
