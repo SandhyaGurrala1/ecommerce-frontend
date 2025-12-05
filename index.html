@@ -1,35 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>MyStore — Home</title>
-  <link rel="stylesheet" href="style.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <h2 class="logo">MyStore</h2>
-    <input class="search-box" placeholder="Search for products..." />
-    <a class="cart-link" href="cart.html">🛒 Cart <span class="cart-badge">0</span></a>
-  </header>
 
-  <nav class="nav-cats" aria-label="Categories">
-    <!-- category buttons injected by script -->
-  </nav>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyStore</div>
 
-  <main>
-    <h1 class="title">Products</h1>
-    <div class="product-grid">
-      <!-- product cards injected by script -->
+        <input type="text" id="searchInput" placeholder="Search for products...">
+
+        <div class="cart-btn">
+            <a href="cart.html">Cart</a>
+        </div>
+    </nav>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="categories">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('men')">Men</button>
+        <button onclick="filterProducts('women')">Women</button>
+        <button onclick="filterProducts('electronics')">Electronics</button>
+        <button onclick="filterProducts('beauty')">Beauty</button>
+        <button onclick="filterProducts('sports')">Sports</button>
     </div>
-  </main>
 
-  <footer>
-    <p>© 2025 MyStore</p>
-  </footer>
+    <h1 class="heading">Products</h1>
 
-  <script src="script.js"></script>
+    <div id="products" class="product-container"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
-
-

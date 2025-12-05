@@ -1,34 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Product Details - MyStore</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="small-header">
-    <h2 class="logo">MyStore</h2>
-    <a class="back-link" href="index.html">← Back to shop</a>
-  </header>
 
-  <main class="container details-container">
-    <div id="productArea" class="details-card">
-      <!-- filled by script -->
-      <img id="detailImage" src="" alt="product image">
-      <div class="detail-info">
-        <h2 id="detailTitle"></h2>
-        <p id="detailCategory" class="small-muted"></p>
-        <h3 id="detailPrice"></h3>
-        <p id="detailDesc"></p>
-        <div class="actions">
-          <input id="qtyInput" type="number" min="1" value="1" style="width:60px;padding:6px;">
-          <button id="addDetailBtn" class="btn">Add to cart</button>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyStore</div>
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <div class="cart-btn">
+            <a href="cart.html">Cart</a>
         </div>
-      </div>
-    </div>
-  </main>
+    </nav>
 
-  <script src="script.js"></script>
+    <!-- BACK BUTTON -->
+    <button onclick="goBack()" class="add-btn" style="margin:20px;">← Back to Products</button>
+
+    <!-- PRODUCT DETAIL -->
+    <div id="product-detail" class="product-detail-container"></div>
+
+    <script>
+        const API_URL = "http://localhost:8080/products";
+
+        // Go back function
+        function goBack() {
+            window.location.href = "index.html";
+        }
+
+        // Get product ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+
+        async function loadProduct() {
+            const res = await fetch(API_URL);
+            const products = await res.json();
+            const product = products.find(p => p.id == productId);
+
+            if (!product) {
+                document.getElementById("product-detail").innerHTML = "<h2>Product not found!</h2>";
+                return;
+            }
+
+            document.getElementById("product-detail").innerHTML = `
+                <div class="product-card" style="max-width:600px;margin:40px auto;">
+                    <img src="https://via.placeholder.com/400?text=${product.name}" alt="${product.name}">
+                    <h2>${product.name}</h2>
+                    <p>Category: ${product.category}</p>
+                    <p>Price: ₹${product.price}</p>
+                    <p>${product.description || "No description available."}</p>
+                    <button class="add-btn" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">Add to Cart</button>
+                </div>
+            `;
+        }
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ id, name, price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(`${name} added to cart`);
+        }
+
+        loadProduct();
+
+        // Search filter for navbar search
+        document.getElementById("searchInput").addEventListener("input", function () {
+            const text = this.value.toLowerCase();
+            window.location.href = `index.html?search=${text}`;
+        });
+    </script>
 </body>
 </html>

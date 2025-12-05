@@ -1,32 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Cart - MyStore</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="small-header">
-    <h2 class="logo">MyStore</h2>
-    <a class="back-link" href="index.html">← Continue shopping</a>
-  </header>
 
-  <main class="container">
-    <h1>Your Cart</h1>
-    <div id="cartList">
-      <!-- items injected here -->
-    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">MyStore</div>
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <div class="cart-btn">
+            <a href="cart.html">Cart</a>
+        </div>
+    </nav>
 
-    <div id="cartSummary" class="cart-summary">
-      <!-- summary injected here -->
-    </div>
+    <!-- BACK BUTTON -->
+    <button onclick="goBack()" class="add-btn" style="margin:20px;">← Back to Products</button>
 
-    <div style="margin-top:18px;">
-      <button id="clearCartBtn" class="btn btn-danger">Clear cart</button>
-    </div>
-  </main>
+    <h1 class="heading">Your Cart</h1>
+    <div id="cart-items" class="product-container"></div>
 
-  <script src="script.js"></script>
+    <h2 id="total" style="text-align:center;margin-top:20px;"></h2>
+
+    <script>
+        // Go back function
+        function goBack() {
+            window.location.href = "index.html";
+        }
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const container = document.getElementById("cart-items");
+            container.innerHTML = "";
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+                totalPrice += item.price;
+                const card = document.createElement("div");
+                card.classList.add("product-card");
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p>Price: ₹${item.price}</p>
+                    <button class="add-btn" onclick="removeFromCart(${index})">Remove</button>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById("total").innerText = `Total: ₹${totalPrice}`;
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const removed = cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(`${removed[0].name} removed from cart`);
+            loadCart();
+        }
+
+        loadCart();
+
+        // Search filter for navbar search
+        document.getElementById("searchInput").addEventListener("input", function () {
+            const text = this.value.toLowerCase();
+            window.location.href = `index.html?search=${text}`;
+        });
+    </script>
+
 </body>
 </html>
